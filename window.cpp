@@ -34,6 +34,10 @@ void Window::framebufferResizedCallback(GLFWwindow *glfwWindow, int width,
 void Window::initWindow() {
   // glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
 
+  // Use the Vulkan loader this program is linked to. GLFW's own search doesn't
+  // find the one from Homebrew on Apple Silicon Macs
+  glfwInitVulkanLoader(vkGetInstanceProcAddr);
+
   if (!glfwInit())
     exitWithGlfwError("Failed to initialize GLFW");
 
